@@ -1,0 +1,354 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dungship</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+  <header>
+    <div class="container nav">
+      <div class="logo"><div class="logo-mark">DS</div>Dungship</div>
+      <nav>
+        <a href="#home">Trang chủ</a>
+        <a href="#menu">Menu</a>
+        <a href="#checkout">Thanh toán</a>
+      </nav>
+      <div class="search">
+        <span>🔎</span>
+        <input id="menu-search" type="text" placeholder="Tìm món bạn thích">
+      </div>
+      <div class="actions">
+        <button class="icon-btn" type="button" id="go-menu">🧋</button>
+        <button class="icon-btn" type="button" id="go-checkout">🧾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <div>
+        <span class="badge">Giao nhanh 30 - 45 phút</span>
+        <h1>Đồ uống tươi mát cho mọi khoảnh khắc</h1>
+        <p>Trà trái cây, cà phê rang xay, sữa tươi và đá xay. Nguyên liệu sạch, pha chế chuẩn vị, giảm giá theo combo.</p>
+        <div class="cta">
+          <button class="btn primary" type="button" id="hero-order">Đặt combo</button>
+          <a class="btn ghost" href="#menu">Xem menu</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-product"></div>
+        <h3>Combo trà trái cây</h3>
+        <p>3 ly size lớn, giảm 20% hôm nay.</p>
+        <div class="price">129.000đ</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Nổi bật</h2>
+        <p class="section-copy">Thêm nhanh vào giỏ hàng.</p>
+      </div>
+      <div class="cards">
+        <div class="card product-card" data-name="Trà sữa trân châu" data-price="42000"><div class="product-image"></div><h3>Trà sữa trân châu</h3><p>Món bán chạy</p><div class="price">42.000đ</div><button class="btn primary quick-add" type="button">Mua ngay</button></div>
+        <div class="card product-card" data-name="Americano lạnh" data-price="39000"><div class="product-image"></div><h3>Americano lạnh</h3><p>Đậm vị, ít đường</p><div class="price">39.000đ</div><button class="btn primary quick-add" type="button">Mua ngay</button></div>
+        <div class="card product-card" data-name="Trà đào cam sả" data-price="45000"><div class="product-image"></div><h3>Trà đào cam sả</h3><p>Thanh mát, dễ uống</p><div class="price">45.000đ</div><button class="btn primary quick-add" type="button">Mua ngay</button></div>
+        <div class="card product-card" data-name="Matcha đá xay" data-price="62000"><div class="product-image"></div><h3>Matcha đá xay</h3><p>Thơm béo, mịn</p><div class="price">62.000đ</div><button class="btn primary quick-add" type="button">Mua ngay</button></div>
+        <div class="card product-card" data-name="Trà sữa kem cheese" data-price="52000"><div class="product-image"></div><h3>Trà sữa kem cheese</h3><p>Béo mịn, hậu vị đậm</p><div class="price">52.000đ</div><button class="btn primary quick-add" type="button">Mua ngay</button></div>
+        <div class="card product-card" data-name="Latte caramel" data-price="55000"><div class="product-image"></div><h3>Latte caramel</h3><p>Ngọt dịu, thơm lâu</p><div class="price">55.000đ</div><button class="btn primary quick-add" type="button">Mua ngay</button></div>
+        <div class="card product-card" data-name="Trà vải hoa hồng" data-price="49000"><div class="product-image"></div><h3>Trà vải hoa hồng</h3><p>Hương thơm nhẹ nhàng</p><div class="price">49.000đ</div><button class="btn primary quick-add" type="button">Mua ngay</button></div>
+        <div class="card product-card" data-name="Choco đá xay" data-price="59000"><div class="product-image"></div><h3>Choco đá xay</h3><p>Chocolate đậm, dễ uống</p><div class="price">59.000đ</div><button class="btn primary quick-add" type="button">Mua ngay</button></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="banner" id="promo-banner">
+        <span class="badge">Ưu đãi thành viên mới</span>
+        <h2>Giảm 15% đơn đầu tiên</h2>
+        <p>Nhận mã giảm giá và nhập ở phần thanh toán.</p>
+        <button class="btn primary" type="button" id="promo-btn">Nhận ưu đãi</button>
+        <p class="promo-message" id="promo-message" hidden>Mã của bạn: <strong id="promo-code"></strong></p>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-head">
+        <h2>  Menu </h2>
+        <p class="section-copy">Lọc nhanh bằng ô tìm kiếm trên thanh đầu trang.</p>
+      </div>
+      <div class="filters">
+        <a class="chip" href="#menu">Tất cả</a>
+        <a class="chip" href="#tra-sua">Trà sữa</a>
+        <a class="chip" href="#ca-phe">Cà phê</a>
+        <a class="chip" href="#tra-trai-cay">Trà trái cây</a>
+        <a class="chip" href="#da-xay">Đá xay</a>
+      </div>
+
+      <div class="menu-group" id="tra-sua">
+        <div class="section-head"><h2>Trà sữa</h2><p class="section-copy">Nhóm món béo nhẹ.</p></div>
+        <div class="cards">
+          <div class="card menu-item" data-name="Trà sữa trân châu" data-price="42000"><div class="product-image"></div><h3>Trà sữa trân châu</h3><p>Topping truyền thống</p><div class="price">42.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Trà sữa khoai môn" data-price="47000"><div class="product-image"></div><h3>Trà sữa khoai môn</h3><p>Béo thơm</p><div class="price">47.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Trà sữa matcha" data-price="48000"><div class="product-image"></div><h3>Trà sữa matcha</h3><p>Thơm trà xanh, ít ngọt</p><div class="price">48.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Trà sữa kem cheese" data-price="52000"><div class="product-image"></div><h3>Trà sữa kem cheese</h3><p>Lớp kem mằn mặn hấp dẫn</p><div class="price">52.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Hồng trà sữa" data-price="44000"><div class="product-image"></div><h3>Hồng trà sữa</h3><p>Vị trà thơm rõ, dễ uống</p><div class="price">44.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Sữa tươi trân châu đường đen" data-price="50000"><div class="product-image"></div><h3>Sữa tươi trân châu đường đen</h3><p>Ngọt béo, topping dai</p><div class="price">50.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+        </div>
+      </div>
+
+      <div class="menu-group" id="ca-phe">
+        <div class="section-head"><h2>Cà phê</h2><p class="section-copy">Đậm vị, tỉnh táo.</p></div>
+        <div class="cards">
+          <div class="card menu-item" data-name="Americano lạnh" data-price="39000"><div class="product-image"></div><h3>Americano lạnh</h3><p>Ít đường</p><div class="price">39.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Bạc xỉu đá" data-price="41000"><div class="product-image"></div><h3>Bạc xỉu đá</h3><p>Cà phê sữa nhẹ</p><div class="price">41.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Cà phê sữa đá" data-price="38000"><div class="product-image"></div><h3>Cà phê sữa đá</h3><p>Đậm đà kiểu truyền thống</p><div class="price">38.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Espresso tonic" data-price="52000"><div class="product-image"></div><h3>Espresso tonic</h3><p>Sảng khoái, hiện đại</p><div class="price">52.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Cold brew cam" data-price="54000"><div class="product-image"></div><h3>Cold brew cam</h3><p>Thơm dịu, ít đắng</p><div class="price">54.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Cappuccino nóng" data-price="49000"><div class="product-image"></div><h3>Cappuccino nóng</h3><p>Bọt sữa mịn, thơm cà phê</p><div class="price">49.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+        </div>
+      </div>
+
+      <div class="menu-group" id="tra-trai-cay">
+        <div class="section-head"><h2>Trà trái cây</h2><p class="section-copy">Chua ngọt cân bằng.</p></div>
+        <div class="cards">
+          <div class="card menu-item" data-name="Trà đào cam sả" data-price="45000"><div class="product-image"></div><h3>Trà đào cam sả</h3><p>Thơm dịu</p><div class="price">45.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Trà dâu nhiệt đới" data-price="48000"><div class="product-image"></div><h3>Trà dâu nhiệt đới</h3><p>Màu đẹp</p><div class="price">48.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Trà vải hoa hồng" data-price="49000"><div class="product-image"></div><h3>Trà vải hoa hồng</h3><p>Thanh mát, hương thơm nhẹ</p><div class="price">49.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Trà chanh nha đam" data-price="43000"><div class="product-image"></div><h3>Trà chanh nha đam</h3><p>Ít ngọt, dễ giải khát</p><div class="price">43.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Trà xoài chanh leo" data-price="50000"><div class="product-image"></div><h3>Trà xoài chanh leo</h3><p>Chua ngọt đậm vị trái cây</p><div class="price">50.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Trà dưa lưới bạc hà" data-price="51000"><div class="product-image"></div><h3>Trà dưa lưới bạc hà</h3><p>Mát lạnh, thơm dịu</p><div class="price">51.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+        </div>
+      </div>
+
+      <div class="menu-group" id="da-xay">
+        <div class="section-head"><h2>Đá xay</h2><p class="section-copy">Món lạnh giải nhiệt.</p></div>
+        <div class="cards">
+          <div class="card menu-item" data-name="Matcha đá xay" data-price="62000"><div class="product-image"></div><h3>Matcha đá xay</h3><p>Thơm béo</p><div class="price">62.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Choco đá xay" data-price="59000"><div class="product-image"></div><h3>Choco đá xay</h3><p>Dễ uống</p><div class="price">59.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Cookies đá xay" data-price="63000"><div class="product-image"></div><h3>Cookies đá xay</h3><p>Giòn nhẹ, béo ngậy</p><div class="price">63.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Dâu sữa đá xay" data-price="61000"><div class="product-image"></div><h3>Dâu sữa đá xay</h3><p>Chua nhẹ, màu đẹp</p><div class="price">61.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Oreo đá xay" data-price="60000"><div class="product-image"></div><h3>Oreo đá xay</h3><p>Ngọt thơm, hợp vị trẻ</p><div class="price">60.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+          <div class="card menu-item" data-name="Caramel đá xay" data-price="61000"><div class="product-image"></div><h3>Caramel đá xay</h3><p>Thơm bùi, hậu vị ngọt</p><div class="price">61.000đ</div><button class="btn primary buy-btn" type="button">Mua ngay</button></div>
+        </div>
+      </div>
+      <p id="menu-empty" hidden>Không tìm thấy món phù hợp.</p>
+    </section>
+
+    <section class="hero" id="checkout">
+      <div>
+        <span class="badge">Bước cuối cùng</span>
+        <h1>Tính tiền và đặt hàng</h1>
+        <p>Kiểm tra giỏ hàng, nhập thông tin và xác nhận đơn ngay trên cùng trang.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-product"></div>
+        <h3>Ước tính giao hàng</h3>
+        <p>Nội thành: 30 - 45 phút</p>
+        <div class="price" id="hero-total">Tổng đơn: 0đ</div>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div class="cart">
+        <h2>Giỏ hàng</h2>
+        <div class="search" style="margin-bottom:16px;">
+          <span>🏷️</span>
+          <input id="promo-input" type="text" placeholder="Nhập mã ưu đãi">
+        </div>
+        <div id="promo-feedback"></div>
+        <div id="cart-list"></div>
+        <div class="cart-actions">
+          <button class="btn ghost" type="button" id="reset-cart">Reset giỏ hàng</button>
+          <a class="btn primary" href="#menu">Mua thêm</a>
+        </div>
+      </div>
+
+      <form class="form">
+        <h2>Thông tin giao hàng</h2>
+        <label>Họ và tên</label>
+        <input id="customer-name" type="text" placeholder="Nguyễn Minh">
+        <label>Số điện thoại</label>
+        <input id="customer-phone" type="tel" placeholder="0909 123 456">
+        <label>Địa chỉ</label>
+        <input id="customer-address" type="text" placeholder="Số nhà, đường, phường/xã">
+        <label>Quận/Huyện</label>
+        <input id="customer-district" type="text" placeholder="Quận 1">
+        <label>Mức đá/đường</label>
+        <select id="customer-option">
+          <option>Đường 100% - Đá 100%</option>
+          <option>Đường 70% - Đá 70%</option>
+          <option>Đường 50% - Đá 50%</option>
+          <option>Không đường - Ít đá</option>
+        </select>
+        <button class="btn primary" type="button" id="confirm-order">Xác nhận đặt hàng</button>
+        <p class="order-message" id="order-message" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container grid-2">
+      <div><h3>Dungship</h3><p>Đồ uống tươi mỗi ngày, giao nhanh tận nơi.</p></div>
+      <div><p>Hotline: 0326 792 671</p><p>Email: hello@dungship.vn</p></div>
+    </div>
+  </footer>
+
+  <script>
+    const PROMO_KEY = 'dungshipPromo';
+    const CART_KEY = 'cart';
+    const SHIPPING = 15000;
+    const FIXED_PROMO_CODE = 'GIAM15';
+
+    const menuSearch = document.getElementById('menu-search');
+    const menuItems = document.querySelectorAll('.menu-item');
+    const menuGroups = document.querySelectorAll('.menu-group');
+    const menuEmpty = document.getElementById('menu-empty');
+    const cartList = document.getElementById('cart-list');
+    const heroTotal = document.getElementById('hero-total');
+    const promoInput = document.getElementById('promo-input');
+    const promoFeedback = document.getElementById('promo-feedback');
+    const promoMessage = document.getElementById('promo-message');
+    const promoCode = document.getElementById('promo-code');
+    const orderMessage = document.getElementById('order-message');
+    const checkout = document.getElementById('checkout');
+    const menu = document.getElementById('menu');
+
+    function formatPrice(v) { return `${Number(v).toLocaleString('vi-VN')}đ`; }
+    function normalize(v) { return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+    function getCart() { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+    function setCart(cart) { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+    function getPromo() { return JSON.parse(localStorage.getItem(PROMO_KEY)) || null; }
+    function ensurePromo() {
+      const stored = getPromo();
+      if (stored && stored.code === FIXED_PROMO_CODE && stored.discountRate === 0.15) return stored;
+      const created = { code: FIXED_PROMO_CODE, discountRate: 0.15, isUsed: false };
+      localStorage.setItem(PROMO_KEY, JSON.stringify(created));
+      return created;
+    }
+
+    function addToCart(name, price) {
+      const cart = getCart();
+      const item = cart.find((x) => x.name === name);
+      if (item) item.quantity += 1;
+      else cart.push({ name, price, quantity: 1 });
+      setCart(cart);
+      renderCart();
+      checkout.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function getPromoState(subtotal = 0) {
+      const promo = getPromo();
+      const code = promoInput.value.trim().toUpperCase();
+
+      if (!code) {
+        return { label: 'Chưa nhập mã', rate: 0, amount: 0, message: '' };
+      }
+
+      if (!promo) {
+        return { label: code, rate: 0, amount: 0, message: 'Chưa có mã ưu đãi.' };
+      }
+
+      if (promo.isUsed) {
+        return { label: code, rate: 0, amount: 0, message: 'Mã ưu đãi đã được sử dụng.' };
+      }
+
+      if (code !== promo.code) {
+        return { label: code, rate: 0, amount: 0, message: 'Mã ưu đãi không hợp lệ.' };
+      }
+
+      const amount = Math.min(Math.round(subtotal * promo.discountRate), subtotal);
+
+      return {
+        label: promo.code,
+        rate: promo.discountRate,
+        amount,
+        message: `Đã áp dụng ${promo.code}, giảm ${Math.round(promo.discountRate * 100)}% tương đương ${formatPrice(amount)}.`
+      };
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      if (!cart.length) {
+        cartList.innerHTML = '<div class="cart-item"><div><strong>Chưa có sản phẩm</strong><p>Hãy chọn món ở phần menu.</p></div><div>0đ</div></div>';
+        heroTotal.textContent = 'Tổng đơn: 0đ';
+        promoFeedback.textContent = promoInput.value.trim() ? getPromoState().message : '';
+        return;
+      }
+      const subtotal = cart.reduce((t, i) => t + i.price * i.quantity, 0);
+      const promoState = getPromoState(subtotal);
+      const discount = promoState.amount;
+      const discountedSubtotal = subtotal - discount;
+      const total = discountedSubtotal + SHIPPING;
+      cartList.innerHTML = cart.map((i) => `<div class="cart-item"><div><strong>${i.name}</strong><p>${i.quantity} x ${formatPrice(i.price)}</p></div><div>${formatPrice(i.price * i.quantity)}</div></div>`).join('') + `<div class="cart-item"><div><strong>Tạm tính</strong></div><div>${formatPrice(subtotal)}</div></div><div class="cart-item"><div><strong>Mã áp dụng</strong><p>${promoState.label}</p></div><div>${promoState.rate ? `${Math.round(promoState.rate * 100)}%` : '0%'}</div></div><div class="cart-item"><div><strong>Giảm giá</strong></div><div>-${formatPrice(discount)}</div></div><div class="cart-item"><div><strong>Sau giảm giá</strong></div><div>${formatPrice(discountedSubtotal)}</div></div><div class="cart-item"><div><strong>Phí ship</strong></div><div>${formatPrice(SHIPPING)}</div></div><div class="cart-item"><div><strong>Tổng cộng</strong></div><div><strong>${formatPrice(total)}</strong></div></div>`;
+      heroTotal.textContent = `Tổng đơn: ${formatPrice(total)}`;
+      promoFeedback.textContent = promoState.message;
+    }
+
+    function filterMenu(keyword) {
+      const q = normalize(keyword);
+      let visible = 0;
+      menuItems.forEach((card) => {
+        const text = normalize(card.innerText);
+        const show = !q || text.includes(q);
+        card.style.display = show ? '' : 'none';
+        if (show) visible += 1;
+      });
+      menuGroups.forEach((group) => {
+        const hasVisible = Array.from(group.querySelectorAll('.menu-item')).some((x) => x.style.display !== 'none');
+        group.style.display = hasVisible ? '' : 'none';
+      });
+      menuEmpty.hidden = visible !== 0;
+    }
+
+    ensurePromo();
+    promoCode.textContent = getPromo().code;
+    renderCart();
+
+    document.getElementById('promo-btn').addEventListener('click', () => {
+      promoMessage.hidden = false;
+      document.getElementById('promo-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    document.getElementById('hero-order').addEventListener('click', () => addToCart('Combo trà trái cây', 129000));
+    document.getElementById('go-menu').addEventListener('click', () => menu.scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('go-checkout').addEventListener('click', () => checkout.scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('reset-cart').addEventListener('click', () => { localStorage.removeItem(CART_KEY); renderCart(); });
+    promoInput.addEventListener('input', renderCart);
+    menuSearch.addEventListener('input', (e) => filterMenu(e.target.value));
+
+    document.querySelectorAll('.quick-add, .buy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('[data-name]');
+        addToCart(card.dataset.name, Number(card.dataset.price));
+      });
+    });
+
+    document.getElementById('confirm-order').addEventListener('click', () => {
+      const cart = getCart();
+      const required = ['customer-name', 'customer-phone', 'customer-address', 'customer-district', 'customer-option'];
+      const missing = required.filter((id) => !document.getElementById(id).value.trim());
+      if (!cart.length) {
+        orderMessage.hidden = false;
+        orderMessage.classList.add('error');
+        orderMessage.textContent = 'Chưa thể đặt hàng vì giỏ hàng đang trống.';
+        return;
+      }
+      if (missing.length) {
+        orderMessage.hidden = false;
+        orderMessage.classList.add('error');
+        orderMessage.textContent = 'Vui lòng nhập đầy đủ thông tin giao hàng.';
+        return;
+      }
+      const promo = getPromo();
+      if (promo && !promo.isUsed && promoInput.value.trim().toUpperCase() === promo.code) {
+        promo.isUsed = true;
+        localStorage.setItem(PROMO_KEY, JSON.stringify(promo));
+      }
+      orderMessage.hidden = false;
+      orderMessage.classList.remove('error');
+      orderMessage.textContent = 'Đặt hàng thành công. Cửa hàng đang chuẩn bị đơn cho bạn.';
+      renderCart();
+    });
+  </script>
+</body>
+</html>
